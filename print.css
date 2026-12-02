@@ -25,6 +25,7 @@
   --color-text: royalblue;
   --color-links: rgb(170, 171, 78);
   --color-lines: orange;
+  --title-sizes: 32pt;
 }
 
 
@@ -58,7 +59,6 @@
 
 
 /* 5. THE COVER: no number and no title on it ───────────── */
-
 .cover {
   page: cover;
 }

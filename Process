@@ -19,9 +19,20 @@ put menu selection on side bar as well
 Add Armenian number on each chapter
 
 ## Set alphabet tableau on side bar
+added throughtout html -> class="alphabet" (ul + li)
+change of the li style to take the dots out ->  list-style
 
 ## Change the tableau on chapter selection
+creation of alpahbet.js to make an eventaddEventListener for click on links of the sidebar
+observer 
 
+## center or justify center h2 in sidebar
+
+## load font (4)
+
+## change font for each chapter
+
+## link observer and event listener to the different fonts
 ## Set text disposition on CSS
 
 ## Setting up the print

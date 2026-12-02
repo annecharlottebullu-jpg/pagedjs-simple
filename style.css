@@ -6,17 +6,22 @@
   --font-text: IBMPlexSans-Light , Time New Roman, Georgia, sans-serif;
   --font-h1: OTPergamon-Regular,Arial, serif;
   --font-h2: OTPergamon-Regular,Arial, serif;
-  --text-size: 18px;
-  --h1-size: 62px;
-  --h2-size: 36px;
+  --text-size: 1rem;
+  --h1-size:5rem;
+  /* --h1-size: clamp(2.5rem, 10vw, 7rem); */
+  --h2-size: 2rem;
   --color-background: royalblue;
-  --sidebar-color-background:rgb(136, 158, 223); 
+  /* --sidebar-color-background:rgb(136, 158, 223);  */
+  --sidebar-color-background:#ecf5ff; 
   --line-height-titles: 1.4;
   --line-height-text: 1.6;
   --color-text: #ecf5ff;
   --color-links: rgb(253, 255, 139);
   --color-lines: orange;
+  --sidebar-text-color: royalblue;
+  --sidebar-links-color: rgb(170, 171, 78); 
   --space: 1em;
+  --space-alphabet: 1em;
   --space-small: 0.5em;
   --web-width: 70ch;
 }
@@ -38,7 +43,9 @@ h1, h2, h3 {
   line-height: var(--line-height-h2);
   font-weight: normal;
   font-size: var(--h2-size);
+  
 }
+
 
 a {
   color: var(--color-links);
@@ -59,9 +66,9 @@ th, td {
   text-align: left;
 }
 
-.cover {
-  text-align: left;
-}
+
+
+
 
 .toc a {
   display: block;
@@ -88,6 +95,7 @@ th, td {
     border-top: 1px solid var(--color-lines);
   }
 } */
+
  @media screen {
   body {
     max-width: none;
@@ -97,6 +105,50 @@ th, td {
     
   }
 
+
+  /* Cover Styling */
+  .cover {
+    text-align: left;
+    /* margin-top: 34rem; */
+    /* margin-bottom: 50rem; */
+    min-height: 100vh;
+    display: flex;
+    flex-direction:column;
+    justify-content: end;
+
+    & h1 {
+      font-size: var(--h1-size);
+      line-height: 1;
+      margin: 0;
+    }
+
+    & p {
+      padding-left: 1.25rem;
+    }
+
+  }
+
+  /* Chapter styling */
+
+  .chapter {
+    & p {
+      max-width: var(--web-width);
+    }
+
+    & img {
+      max-width: 450px;
+    }
+
+    #chapter-1 {
+      & h2 {
+        /* changer la font des titres selon les chapitres */
+        /* font-family: 'to do'; ajouter tout en haut un @font-face*/ 
+      }
+    }
+
+  }
+
+  /* web layout grid of display + color of sidebar*/
   .web-layout {
     display: grid;
     grid-template-columns: 1fr 3fr;
@@ -106,21 +158,60 @@ th, td {
     
   }
 
+  /* sidebar styling*/
   .sidebar {
-    padding: var(--space);
     position: sticky;
-    top: var(--space);
-    /* background: transparent; */
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: var(--space);
+    color: var(--sidebar-text-color);
 
   }
-
-  .content {
-  padding: var(--space);
-  padding-top: 4rem;
-  background-color: var(--color-background);
-  box-sizing: border-box;
+  /* Style of HTML (li) erassing dots + separtion in 3 columns + font size of alphabet */
+  .sidebar .alphabet {
+    list-style: none;
+    column-count: 4;
+    /* column-gap: var(--space-alphabet); */
+    padding: 10%;
+    paddint-top: 0;
+    font-size: 2rem; 
+    /* font-size: var(--h2-size); */
+  }
+/* sidebar toc styling*/
+  .sidebar .toc-centered {
+  margin-top: auto;
+}
+/* centering h2 in side bar*/
+.sidebar .toc-centered h2 {
+  text-align: center;
 }
 
+/* sidebar links styling + center links*/
+  .sidebar a {
+    color: var(--sidebar-links-color);
+    padding-bottom: var(--space-small);
+    display:flex;
+    justify-content: center;
+   
+  }
+
+  /*  content styling*/
+  .content {
+  padding: calc(var(--space) * 4);
+  /* padding-top: 4rem; */
+  padding-top: 0;
+  background-color: var(--color-background);
+  box-sizing: border-box;
+  
+}
+
+/*  toc styling*/
   .toc a {
     display: block;
     margin-bottom: var(--space-small);
@@ -128,6 +219,7 @@ th, td {
 }
   }
 
+  /* web layout small screens  */
   @media (max-width: 700px) {
     .web-layout {
       grid-template-columns: 1fr;
@@ -136,5 +228,6 @@ th, td {
     .sidebar {
       position: static;
      
-    }
   }
+ 
+  }  
