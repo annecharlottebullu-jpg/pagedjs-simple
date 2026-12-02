@@ -22,6 +22,9 @@
 :root {
 
   --text-size: 10pt;   /* replaces the value from style.css */
+  --color-text: royalblue;
+  --color-links: rgb(170, 171, 78);
+  --color-lines: orange;
 }
 
 
@@ -33,7 +36,7 @@
 
 @page {
   @bottom-center {
-    content: counter(page);
+    content: counter(page) " / " counter(pages);
     /* try: content: counter(page) " / " counter(pages); */
   }
 }

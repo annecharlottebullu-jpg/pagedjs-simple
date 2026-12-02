@@ -26,33 +26,50 @@
 </head>
 <body>
 
-  <!-- The cover, written directly in HTML -->
-  <section class="cover">
-    <h1>The Identity Code</h1>
-    <p>Archive chaikhana.media, Gayane Mirzoyan, 7.07.2017</p>
-  </section>
+ 
 
   <!-- The table of contents: links to the chapters below (their id).
        In print, print.css adds the page numbers. -->
-  <nav class="toc">
-    <h2>Contents</h2>
-    <a href="#chapter-1">How the 1,600-year-old Armenian alphabet copes with the challenges of the digital era</a>
-    <a href="#chapter-2">Technological Revolution</a>
-    <a href="#chapter-3">Cultural Revolution</a>
-    <a href="#chapter-4">Back to Basics</a>
-    <a href="#chapter-5">Resources</a>
-  </nav>
+<!-- two column wrapper side bar-->
+<div class="web-layout">
+  <aside class="sidebar">
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <a href="#chapter-1">How the 1,600-year-old Armenian alphabet copes with the challenges of the digital era</a>
+      <a href="#chapter-2">Technological Revolution</a>
+      <a href="#chapter-3">Cultural Revolution</a>
+      <a href="#chapter-4">Back to Basics</a>
+      <a href="#chapter-5">Resources</a>
+    </nav>
+  
+  </aside>
+
+ 
+    <!-- Move the complete existing chapter-1 section here -->
+    <!-- Then the complete chapter-2, chapter-3, chapter-4, and chapter-5 sections -->
+  
+    <!-- Move the five chapter sections here -->
 
   <!--
     Each chapter loads its text from a file in the content folder.
     data-src="…" tells script.js which file to put inside the <div>.
   -->
 
-  <!-- Chapter 1: a text file (.txt) -->
+    <!-- The cover, written directly in HTML -->
+      <!-- The grid can start at the top of the page with the cover in the right column and the sidebarbackgroung alongside it. -->
+  <main class="content">
+  <section class="cover">
+    <h1>The Identity Code</h1>
+    <p>Archive chaikhana.media, Gayane Mirzoyan, 7.07.2017</p>
+  </section>
+
+     <!-- Chapter 1: a text file (.txt) -->
+
   <section class="chapter" id="chapter-1">
     <h1>How the 1,600-year-old Armenian alphabet copes with the challenges of the digital era</h1>
     <div data-src="content/text_chap_1.md"></div>
   </section>
+ 
 
   <!-- Chapter 2: a Markdown file (.md) -->
   <section class="chapter" id="chapter-2">
@@ -79,7 +96,10 @@
   <section class="chapter" id="chapter-5">
     <h1>Resources</h1>
     <div data-src="content/page.html"></div>
-  </section>4
+  </section>
+
+  </main>
+</div>
 
 </body>
 </html>

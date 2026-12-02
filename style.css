@@ -4,13 +4,18 @@
 
 :root {
   --font-text: IBMPlexSans-Light , Time New Roman, Georgia, sans-serif;
-  --font-titles: OTPergamon-Regular,Arial, serif;
+  --font-h1: OTPergamon-Regular,Arial, serif;
+  --font-h2: OTPergamon-Regular,Arial, serif;
   --text-size: 18px;
+  --h1-size: 62px;
+  --h2-size: 36px;
+  --color-background: royalblue;
+  --sidebar-color-background:rgb(136, 158, 223); 
   --line-height-titles: 1.4;
   --line-height-text: 1.6;
-  --color-text: #222;
-  --color-links: orangered;
-  --color-lines: #ccc;
+  --color-text: #ecf5ff;
+  --color-links: rgb(253, 255, 139);
+  --color-lines: orange;
   --space: 1em;
   --space-small: 0.5em;
   --web-width: 70ch;
@@ -21,12 +26,18 @@ body {
   font-size: var(--text-size);
   line-height: var(--line-height);
   color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 h1, h2, h3 {
-  font-family: var(--font-titles);
-  line-height: var(--line-height-titles);
+  font-family: var(--font-h1);
+  line-height: var(--line-height-h1);
   font-weight: normal;
+  font-size: var(--h2-size);
+  font-family: var(--font-h2);
+  line-height: var(--line-height-h2);
+  font-weight: normal;
+  font-size: var(--h2-size);
 }
 
 a {
@@ -49,7 +60,7 @@ th, td {
 }
 
 .cover {
-  text-align: center;
+  text-align: left;
 }
 
 .toc a {
@@ -66,7 +77,7 @@ th, td {
 
 
 /* Only for the web page (screen) */
-@media screen {
+/* @media screen {
   body {
     max-width: var(--web-width);
     margin: 0 auto;
@@ -76,4 +87,54 @@ th, td {
   .chapter {
     border-top: 1px solid var(--color-lines);
   }
+} */
+ @media screen {
+  body {
+    max-width: none;
+    margin: 0;
+    /* padding: var(--space); */
+    padding: 0;
+    
+  }
+
+  .web-layout {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 0;
+    align-items: start;
+    background-color: var(--sidebar-color-background);
+    
+  }
+
+  .sidebar {
+    padding: var(--space);
+    position: sticky;
+    top: var(--space);
+    /* background: transparent; */
+
+  }
+
+  .content {
+  padding: var(--space);
+  padding-top: 4rem;
+  background-color: var(--color-background);
+  box-sizing: border-box;
 }
+
+  .toc a {
+    display: block;
+    margin-bottom: var(--space-small);
+    
+}
+  }
+
+  @media (max-width: 700px) {
+    .web-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      position: static;
+     
+    }
+  }
